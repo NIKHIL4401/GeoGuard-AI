@@ -1,0 +1,44 @@
+.weather-intel { padding: 21px; margin: 0 0 18px; }
+.wi-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.wi-eyebrow { color:#8a765c; font-size:9px; font-weight:800; letter-spacing:1.15px; margin-bottom:6px; }
+.wi-heading h2 { margin:0; color:#252a22; font-size:17px; letter-spacing:-.35px; }
+.wi-heading p { margin:6px 0 0; color:#858779; font-size:11px; }
+.wi-refresh { display:inline-flex; align-items:center; gap:7px; padding:9px 12px; border:1px solid #e6e4d9; border-radius:8px; color:#566345; background:#fbfaf5; font-size:10px; font-weight:700; }
+.wi-current-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:13px; }
+.wi-stat { padding:13px 14px; border:1px solid #ecebe3; border-radius:10px; background:#fcfcf8; min-width:0; }
+.wi-stat span { display:flex; align-items:center; gap:6px; color:#818476; font-size:8px; font-weight:800; letter-spacing:.55px; }
+.wi-stat span svg { color:#788650; }
+.wi-stat strong { display:block; margin-top:9px; color:#282d24; font-size:23px; letter-spacing:-.7px; }
+.wi-stat strong i { font-style:normal; font-size:11px; color:#8b8e80; }
+.wi-stat small { display:block; margin-top:4px; color:#96988d; font-size:9px; line-height:1.4; }
+.wi-analysis-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.wi-analysis-card { padding:16px; border:1px solid #ecebe3; border-radius:11px; background:#fffefa; min-width:0; }
+.wi-card-title { display:flex; align-items:center; gap:8px; color:#657449; font-size:12px; }
+.wi-main-reading { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; margin:13px 0 8px; }
+.wi-main-reading strong { color:#292e25; font-size:25px; letter-spacing:-.7px; }
+.wi-main-reading span { color:#858779; font-size:10px; }
+.wi-meter { height:6px; background:#efeee6; border-radius:8px; overflow:hidden; margin:10px 0 12px; }
+.wi-meter i { display:block; height:100%; border-radius:8px; background:#c47a4d; }
+.wi-explain { color:#73776b; font-size:10px; line-height:1.65; }
+.wi-risk-tag { display:inline-flex; margin-top:12px; padding:7px 9px; border-radius:6px; font-size:9px; font-weight:800; }
+.wi-risk-tag.good { color:#4e673a; background:#edf3e5; }
+.wi-risk-tag.warn { color:#96611e; background:#fbf0dc; }
+.wi-risk-tag.bad { color:#a34e37; background:#f9e9e3; }
+.wi-footnote { display:block; margin-top:10px; color:#929486; font-size:9px; line-height:1.55; }
+.wi-chart-wrap { margin-top:14px; padding:15px 14px 9px; border:1px solid #ecebe3; border-radius:11px; }
+.wi-chart-head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.wi-chart-head strong { display:block; color:#30342b; font-size:12px; }
+.wi-chart-head span { display:block; margin-top:4px; color:#929486; font-size:9px; }
+.wi-legend { display:flex; align-items:center; gap:6px; color:#828577; font-size:9px; white-space:nowrap; }
+.wi-legend i { width:8px; height:8px; border-radius:50%; display:inline-block; margin-left:7px; }
+.wi-legend .obs { background:#71804e; }.wi-legend .fc { background:#c47a4d; }
+.wi-chart { width:100%; height:210px; margin-top:9px; }
+.wi-source-note { margin-top:13px; padding:11px 12px; border-radius:8px; background:#f7f7f1; color:#838678; font-size:9px; line-height:1.6; }
+.wi-source-note span { margin-right:8px; color:#7b806c; font-weight:800; letter-spacing:.7px; }
+.wi-source-note b { color:#626b50; }
+.wi-source-note p { margin:4px 0 0; }
+.wi-error,.wi-loading { display:flex; align-items:center; gap:9px; padding:13px; border-radius:8px; background:#fff4e9; color:#9b5c29; font-size:11px; }
+.wi-error button { margin-left:auto; border:0; background:transparent; color:#8e4d22; font-weight:800; }
+.wi-loading { background:#f5f6ef; color:#69764f; }
+@media(max-width:900px){.wi-current-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:650px){.wi-analysis-grid{grid-template-columns:1fr}.wi-heading{align-items:flex-start}.wi-chart-head{align-items:flex-start;flex-direction:column}.wi-chart{height:190px}.weather-intel{padding:15px}}

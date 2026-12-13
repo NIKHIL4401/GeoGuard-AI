@@ -1,0 +1,186 @@
+﻿.flood-risk-panel {
+  margin: 24px 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e6e5df;
+  border-radius: 16px;
+  color: #202b28;
+}
+
+.flood-risk-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.flood-risk-eyebrow {
+  color: #8a7655;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.flood-risk-heading h2 {
+  margin: 7px 0;
+  font-size: 22px;
+}
+
+.flood-risk-heading p,
+.flood-risk-chart-card > div:first-child p {
+  margin: 0;
+  color: #777b75;
+  font-size: 13px;
+}
+
+.flood-status-badge {
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.flood-status-badge.above {
+  color: #a34e31;
+  background: #f8eae3;
+}
+
+.flood-status-badge.below {
+  color: #527b83;
+  background: #e9f1f2;
+}
+
+.flood-status-badge.near {
+  color: #88713d;
+  background: #f5f0df;
+}
+
+.flood-risk-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.flood-risk-metrics article {
+  min-width: 0;
+  padding: 16px;
+  background: #f8f8f5;
+  border: 1px solid #ecece6;
+  border-radius: 12px;
+}
+
+.flood-risk-metrics span,
+.flood-risk-metrics small {
+  display: block;
+  color: #777b75;
+  font-size: 12px;
+}
+
+.flood-risk-metrics strong {
+  display: block;
+  margin: 10px 0 5px;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+.flood-risk-chart-card,
+.flood-risk-details,
+.flood-risk-method {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #ecece6;
+  border-radius: 12px;
+}
+
+.flood-risk-chart-card h3,
+.flood-risk-details h3,
+.flood-risk-method strong {
+  margin: 0 0 7px;
+  font-size: 15px;
+}
+
+.flood-risk-chart {
+  height: 280px;
+  margin-top: 20px;
+}
+
+.flood-risk-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.flood-risk-details > div > p {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  margin: 0;
+  border-bottom: 1px solid #eeeeea;
+  font-size: 12px;
+}
+
+.flood-risk-details > div > p span {
+  color: #777b75;
+}
+
+.flood-risk-details > div > p strong {
+  text-align: right;
+  max-width: 65%;
+  overflow-wrap: anywhere;
+}
+
+.flood-risk-conclusion {
+  padding: 16px;
+  background: #f7f8f3;
+  border-radius: 10px;
+}
+
+.flood-risk-conclusion p,
+.flood-risk-method p {
+  color: #626960;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.flood-risk-method {
+  background: #fbfaf7;
+}
+
+.flood-risk-method small {
+  display: block;
+  margin-top: 10px;
+  color: #777b75;
+  line-height: 1.5;
+}
+
+@media (max-width: 850px) {
+  .flood-risk-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .flood-risk-panel {
+    padding: 16px;
+  }
+
+  .flood-risk-heading {
+    flex-direction: column;
+  }
+
+  .flood-risk-details {
+    grid-template-columns: 1fr;
+  }
+
+  .flood-risk-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .flood-risk-chart {
+    height: 230px;
+  }
+}

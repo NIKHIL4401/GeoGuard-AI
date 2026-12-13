@@ -1,0 +1,167 @@
+﻿.risk-panel {
+  margin: 28px 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e6e5df;
+  border-radius: 16px;
+  color: #202b28;
+}
+
+.risk-heading,
+.risk-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.risk-eyebrow {
+  color: #8a7655;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.risk-heading h2 {
+  margin: 7px 0;
+  font-size: 23px;
+}
+
+.risk-heading p,
+.risk-section-heading p {
+  margin: 0;
+  color: #777b75;
+  font-size: 13px;
+}
+
+.risk-experimental {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #f5eee2;
+  color: #8b5c2d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  white-space: nowrap;
+}
+
+.risk-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.risk-metric {
+  padding: 16px;
+  background: #f8f8f5;
+  border: 1px solid #ecece6;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.risk-metric span,
+.risk-metric small {
+  display: block;
+  color: #777b75;
+  font-size: 12px;
+}
+
+.risk-metric strong {
+  display: block;
+  margin: 9px 0 5px;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+.risk-metric .risk-category {
+  font-size: 19px;
+}
+
+.risk-category.low { color: #487a54; }
+.risk-category.moderate { color: #a17b35; }
+.risk-category.high { color: #bd6b35; }
+.risk-category.severe { color: #a63f37; }
+
+.risk-chart-card,
+.risk-data-quality,
+.risk-conclusion,
+.risk-method-note {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #ecece6;
+  border-radius: 12px;
+}
+
+.risk-section-heading h3,
+.risk-data-quality h3,
+.risk-conclusion h3,
+.risk-method-note strong {
+  margin: 0 0 7px;
+  font-size: 15px;
+}
+
+.risk-chart {
+  height: 280px;
+  margin-top: 18px;
+}
+
+.risk-data-quality > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eeeeea;
+  font-size: 13px;
+}
+
+.risk-data-quality > div:last-child {
+  border-bottom: 0;
+}
+
+.risk-conclusion {
+  background: #f7f8f3;
+}
+
+.risk-conclusion p,
+.risk-method-note p {
+  margin: 8px 0 0;
+  color: #626960;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.risk-method-note {
+  background: #fbfaf7;
+}
+
+.risk-empty,
+.risk-error {
+  padding: 16px 0;
+  color: #8b5c2d;
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .risk-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .risk-panel {
+    padding: 16px;
+  }
+
+  .risk-heading {
+    flex-direction: column;
+  }
+
+  .risk-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .risk-chart {
+    height: 230px;
+  }
+}

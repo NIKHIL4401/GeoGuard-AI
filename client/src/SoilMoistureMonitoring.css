@@ -1,0 +1,237 @@
+﻿.soil-panel {
+  margin-top: 20px;
+}
+
+.soil-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.soil-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #668b79;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  margin-bottom: 9px;
+}
+
+.soil-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  color: #24352f;
+}
+
+.soil-heading p {
+  margin: 7px 0 0;
+  color: #7b8580;
+  font-size: 13px;
+}
+
+.soil-refresh,
+.soil-update {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+  background: #f8faf8;
+  color: #405f50;
+  padding: 10px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.soil-refresh:disabled,
+.soil-update:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.soil-date-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 13px;
+  padding: 15px;
+  background: #f7f9f7;
+  border: 1px solid #e8eee9;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.soil-date-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #737e77;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.soil-date-controls input {
+  min-width: 155px;
+  padding: 9px;
+  border: 1px solid #dce4de;
+  border-radius: 7px;
+  background: white;
+  color: #34463d;
+  font-size: 12px;
+}
+
+.soil-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.soil-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e8eee9;
+  border-radius: 10px;
+  background: #fbfcfb;
+}
+
+.soil-metric span {
+  color: #78847c;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.65px;
+}
+
+.soil-metric strong {
+  color: #304c3e;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.soil-metric small {
+  color: #87918b;
+  font-size: 10px;
+}
+
+.soil-observation-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 17px 0 22px;
+  color: #69766e;
+  font-size: 11px;
+}
+
+.soil-observation-summary div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.soil-chart-wrap {
+  padding: 18px 10px 10px;
+  border: 1px solid #e8eee9;
+  border-radius: 10px;
+}
+
+.soil-chart-title {
+  padding: 0 9px 15px;
+}
+
+.soil-chart-title h3 {
+  margin: 0 0 5px;
+  color: #34483d;
+  font-size: 14px;
+}
+
+.soil-chart-title span {
+  color: #89928c;
+  font-size: 11px;
+}
+
+.soil-source-note {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: #f7f9f7;
+}
+
+.soil-source-note strong {
+  color: #68816f;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.soil-source-note p {
+  margin: 7px 0 0;
+  color: #7a8580;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.soil-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px;
+  border-radius: 8px;
+  background: #f5f8f5;
+  color: #66756b;
+  font-size: 12px;
+  margin: 14px 0;
+}
+
+.soil-error {
+  background: #fff5f2;
+  color: #a14f3c;
+}
+
+.soil-spin {
+  animation: soil-rotate 1s linear infinite;
+}
+
+@keyframes soil-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .soil-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .soil-heading {
+    flex-direction: column;
+  }
+
+  .soil-metric-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .soil-metric {
+    padding: 12px;
+  }
+
+  .soil-metric strong {
+    font-size: 20px;
+  }
+
+  .soil-date-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .soil-date-controls input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

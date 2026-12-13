@@ -1,0 +1,257 @@
+﻿.temperature-panel {
+  background: #fff;
+  border: 1px solid #e8e7df;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 22px;
+  color: #252b27;
+}
+
+.temperature-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.temperature-eyebrow {
+  color: #8a795d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.temperature-heading h2 {
+  margin: 7px 0 5px;
+  font-size: 21px;
+  font-weight: 750;
+  color: #26342e;
+}
+
+.temperature-heading p,
+.temperature-chart-heading p {
+  margin: 0;
+  color: #85877e;
+  font-size: 12px;
+}
+
+.temperature-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  background: #f5f5ef;
+  border-radius: 20px;
+  color: #647466;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  white-space: nowrap;
+}
+
+.temperature-status-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #829b70;
+}
+
+.temperature-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.temperature-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #77786f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.temperature-controls input {
+  min-height: 37px;
+  padding: 0 10px;
+  border: 1px solid #e3e2d9;
+  border-radius: 7px;
+  background: #fff;
+  color: #333b34;
+  font: inherit;
+}
+
+.temperature-controls button {
+  min-height: 37px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 7px;
+  background: #344b3f;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.temperature-controls button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.temperature-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.temperature-metric {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #eae9e1;
+  border-radius: 11px;
+  background: #fcfcf9;
+}
+
+.temperature-metric span,
+.temperature-latest span {
+  display: block;
+  color: #818278;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .65px;
+}
+
+.temperature-metric strong {
+  display: block;
+  margin-top: 10px;
+  color: #303c34;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.temperature-metric strong small {
+  margin-left: 3px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.temperature-metric p {
+  margin: 5px 0 0;
+  color: #929389;
+  font-size: 10px;
+}
+
+.temperature-chart-card {
+  padding: 19px;
+  border: 1px solid #eae9e1;
+  border-radius: 11px;
+}
+
+.temperature-chart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.temperature-chart-heading h3 {
+  margin: 0 0 5px;
+  color: #303b34;
+  font-size: 14px;
+}
+
+.temperature-chart-heading > span {
+  color: #85877e;
+  font-size: 10px;
+}
+
+.temperature-chart {
+  width: 100%;
+  height: 270px;
+}
+
+.temperature-latest {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f7f7f1;
+}
+
+.temperature-latest strong {
+  display: block;
+  margin-top: 7px;
+  color: #35453a;
+  font-size: 14px;
+}
+
+.temperature-source {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #eeede6;
+  color: #85867d;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.temperature-source strong {
+  color: #5c655d;
+}
+
+.temperature-error {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff2ed;
+  color: #a54f3d;
+  font-size: 12px;
+}
+
+.temperature-loading {
+  padding: 25px;
+  text-align: center;
+  color: #77786f;
+  font-size: 12px;
+}
+
+@media (max-width: 850px) {
+  .temperature-metrics,
+  .temperature-latest {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .temperature-panel {
+    padding: 16px;
+  }
+
+  .temperature-heading {
+    flex-direction: column;
+  }
+
+  .temperature-controls {
+    align-items: stretch;
+  }
+
+  .temperature-controls label,
+  .temperature-controls input,
+  .temperature-controls button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .temperature-chart {
+    height: 230px;
+  }
+
+  .temperature-chart-card {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,178 @@
+﻿.rainfall-panel {
+  margin-top: 20px;
+}
+
+.rainfall-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.rainfall-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #5489a0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.rainfall-heading h2 {
+  margin: 9px 0 5px;
+  color: #263b43;
+  font-size: 21px;
+}
+
+.rainfall-heading p {
+  margin: 0;
+  color: #78868a;
+  font-size: 13px;
+}
+
+.rainfall-source {
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #eaf2f5;
+  color: #426e83;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  white-space: nowrap;
+}
+
+.rainfall-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.rainfall-filters label {
+  display: grid;
+  gap: 6px;
+  color: #69797e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rainfall-filters input {
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #dce4e5;
+  border-radius: 7px;
+  background: #fff;
+  color: #35474c;
+  font: inherit;
+}
+
+.rainfall-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.rainfall-metrics article {
+  display: grid;
+  gap: 9px;
+  padding: 16px;
+  border: 1px solid #e5ebea;
+  border-radius: 10px;
+  background: #f8faf9;
+}
+
+.rainfall-metrics article span {
+  color: #78868a;
+  font-size: 11px;
+}
+
+.rainfall-metrics article strong {
+  color: #315d70;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.rainfall-metrics article small {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rainfall-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #5489a0;
+}
+
+.rainfall-chart-heading h3 {
+  margin: 0 0 4px;
+  color: #34474c;
+  font-size: 15px;
+}
+
+.rainfall-chart-heading span {
+  color: #829094;
+  font-size: 11px;
+}
+
+.rainfall-chart {
+  width: 100%;
+  height: 270px;
+}
+
+.rainfall-footnote {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  color: #647c84;
+  font-size: 11px;
+}
+
+.rainfall-disclaimer {
+  margin: 13px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #edf0ef;
+  color: #879194;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.rainfall-empty {
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #77878c;
+  font-size: 13px;
+}
+
+.rainfall-error {
+  margin-bottom: 15px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background: #fff0eb;
+  color: #a64f37;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .rainfall-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rainfall-heading {
+    flex-direction: column;
+  }
+
+  .rainfall-chart {
+    height: 230px;
+  }
+}
