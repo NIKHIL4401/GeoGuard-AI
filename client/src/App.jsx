@@ -1,4 +1,5 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { API_BASE_URL } from "./api";
+import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import {
   Activity, AlertTriangle, CloudRain, Droplets, Image as ImageIcon,
@@ -23,7 +24,7 @@ import TemperatureMonitoring from "./TemperatureMonitoring";
 import DroughtRiskMonitoring from "./DroughtRiskMonitoring";
 import HistoricalAnalysis from "./HistoricalAnalysis";
 
-const API = "http://127.0.0.1:8000";
+const API = API_BASE_URL;
 
 const DISTRICT_LOCATIONS = {
   Jaipur:[26.9124,75.7873], Jodhpur:[26.2389,73.0243], Jaisalmer:[26.9157,70.9083],

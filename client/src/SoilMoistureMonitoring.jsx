@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import { API_BASE_URL } from "./api";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import {
   ResponsiveContainer,
@@ -18,7 +19,7 @@ import {
 } from "lucide-react";
 import "./SoilMoistureMonitoring.css";
 
-const API = "http://127.0.0.1:8000";
+const API = API_BASE_URL;
 
 function SoilMoistureMonitoring({ district }) {
   const [start, setStart] = useState("2025-07-01");

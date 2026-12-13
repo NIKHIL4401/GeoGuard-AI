@@ -1,4 +1,5 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { API_BASE_URL } from "./api";
+import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis,
@@ -10,7 +11,7 @@ import {
 } from "lucide-react";
 import "./HistoricalAnalysis.css";
 
-const API = "http://127.0.0.1:8000";
+const API = API_BASE_URL;
 
 const normalize = value =>
   String(value ?? "").trim().replaceAll("_", " ").toLowerCase();

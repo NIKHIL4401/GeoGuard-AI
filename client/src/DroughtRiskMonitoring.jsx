@@ -1,4 +1,5 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { API_BASE_URL } from "./api";
+import { useEffect, useMemo, useState } from "react";
 import {
   ResponsiveContainer,
   LineChart,
@@ -10,7 +11,7 @@ import {
 } from "recharts";
 import "./DroughtRiskMonitoring.css";
 
-const API = "http://127.0.0.1:8000";
+const API = API_BASE_URL;
 
 function getCategoryClass(category) {
   return String(category || "unknown").toLowerCase().replace(/\s+/g, "-");

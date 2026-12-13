@@ -1,4 +1,5 @@
-﻿import { useCallback, useEffect, useState } from "react";
+import { API_BASE_URL } from "./api";
+import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import {
   ResponsiveContainer,
@@ -12,7 +13,7 @@ import {
 } from "recharts";
 import "./TemperatureMonitoring.css";
 
-const API = "http://127.0.0.1:8000/api/environment/temperature";
+const API = `${API_BASE_URL}/api/environment/temperature`;
 
 function formatApiDate(date) {
   return date.replaceAll("-", "");
