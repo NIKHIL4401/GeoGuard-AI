@@ -106,6 +106,158 @@ def _sum_values(values):
     )
 
 
+
+MET_NORWAY_CACHE_SECONDS = 10800
+_met_norway_cache: dict[str, tuple[float, dict[str, Any]]] = {}
+
+
+def _get_met_norway_forecast(
+    district: str, lat: float, lon: float
+) -> dict[str, Any]:
+    cached = _met_norway_cache.get(district)
+
+    if cached and time.time() - cached[0] < MET_NORWAY_CACHE_SECONDS:
+        return cached[1]
+
+    params = {
+        "lat": lat,
+        "lon": lon,
+    }
+
+    query = urlencode(params)
+    request = Request(
+        f"https://api.met.no/weatherapi/locationforecast/2.0/compact?{query}",
+        headers={
+            "User-Agent": (
+                "GeoGuardAI/1.0 "
+                "(https://github.com/NIKHIL4401/GeoGuard-AI)"
+            ),
+            "Accept": "application/json",
+        },
+    )
+
+    with urlopen(request, timeout=40) as response:
+        raw = json.loads(response.read().decode("utf-8"))
+
+    properties = raw.get("properties", {})
+    timeseries = properties.get("timeseries", [])
+
+    if not timeseries:
+        raise RuntimeError("MET Norway returned no forecast timeseries.")
+
+    from zoneinfo import ZoneInfo
+
+    local_tz = ZoneInfo("Asia/Kolkata")
+    now = datetime.now().astimezone(local_tz)
+
+    daily_data: dict[str, dict[str, Any]] = {}
+
+    nearest = None
+    nearest_difference = None
+
+    for item in timeseries:
+        timestamp = datetime.fromisoformat(
+            item["time"].replace("Z", "+00:00")
+        )
+        local_time = timestamp.astimezone(local_tz)
+
+        difference = abs((timestamp - datetime.now().astimezone().astimezone(
+            timestamp.tzinfo
+        )).total_seconds())
+
+        if nearest_difference is None or difference < nearest_difference:
+            nearest = item
+            nearest_difference = difference
+
+        if local_time.date() < now.date():
+            continue
+
+        data = item.get("data", {})
+        instant = data.get("instant", {}).get("details", {})
+
+        period = (
+            data.get("next_1_hours", {}).get("details")
+            or data.get("next_6_hours", {}).get("details")
+            or data.get("next_12_hours", {}).get("details")
+            or {}
+        )
+
+        day_key = local_time.date().isoformat()
+
+        bucket = daily_data.setdefault(
+            day_key,
+            {
+                "rain": 0.0,
+                "rain_available": False,
+                "temps": [],
+                "probabilities": [],
+            },
+        )
+
+        precipitation = period.get("precipitation_amount")
+        if precipitation is not None:
+            bucket["rain"] += float(precipitation)
+            bucket["rain_available"] = True
+
+        temperature = instant.get("air_temperature")
+        if temperature is not None:
+            bucket["temps"].append(float(temperature))
+
+        probability = period.get("probability_of_precipitation")
+        if probability is not None:
+            bucket["probabilities"].append(float(probability))
+
+    if nearest is None:
+        raise RuntimeError("MET Norway returned no usable forecast.")
+
+    current_details = (
+        nearest.get("data", {})
+        .get("instant", {})
+        .get("details", {})
+    )
+
+    daily_dates = sorted(daily_data.keys())[:9]
+
+    normalized = {
+        "_provider": "MET Norway",
+        "current": {
+            "temperature_2m": current_details.get("air_temperature"),
+            "relative_humidity_2m": current_details.get("relative_humidity"),
+            "precipitation": None,
+            "weather_code": None,
+            "wind_speed_10m": (
+                round(float(current_details["wind_speed"]) * 3.6, 2)
+                if current_details.get("wind_speed") is not None
+                else None
+            ),
+        },
+        "daily": {
+            "time": daily_dates,
+            "precipitation_sum": [
+                round(daily_data[d]["rain"], 2)
+                if daily_data[d]["rain_available"] else None
+                for d in daily_dates
+            ],
+            "temperature_2m_mean": [
+                round(sum(daily_data[d]["temps"]) / len(daily_data[d]["temps"]), 2)
+                if daily_data[d]["temps"] else None
+                for d in daily_dates
+            ],
+            "precipitation_probability_max": [
+                max(daily_data[d]["probabilities"])
+                if daily_data[d]["probabilities"] else None
+                for d in daily_dates
+            ],
+            "et0_fao_evapotranspiration": [
+                None for _ in daily_dates
+            ],
+        },
+    }
+
+    _met_norway_cache[district] = (time.time(), normalized)
+    return normalized
+
+
 def _get_forecast(district: str, lat: float, lon: float):
     cached = _forecast_cache.get(district)
 
@@ -134,13 +286,26 @@ def _get_forecast(district: str, lat: float, lon: float):
         data = _get_json(
             "https://api.open-meteo.com/v1/forecast", params
         )
+        data["_provider"] = "Open-Meteo"
         _forecast_cache[district] = (time.time(), data)
         return data, "fresh"
 
-    except Exception:
-        if cached:
-            return cached[1], "stale_fallback"
-        raise
+    except Exception as primary_error:
+        try:
+            fallback = _get_met_norway_forecast(
+                district, lat, lon
+            )
+            return fallback, "fallback"
+
+        except Exception as fallback_error:
+            if cached:
+                return cached[1], "stale_fallback"
+
+            raise RuntimeError(
+                "Primary weather provider failed: "
+                f"{primary_error}. Backup provider failed: "
+                f"{fallback_error}"
+            ) from fallback_error
 
 
 def _historical_normal(lat: float, lon: float, district: str):
@@ -264,13 +429,32 @@ def _build_weather(district: str) -> dict[str, Any]:
         if date.fromisoformat(d) >= today
     ][:7]
 
-    observed_rain = _sum_values([
-        _safe_num(rain, i) for i in observed_indices
-    ])
+    is_met_fallback = forecast.get("_provider") == "MET Norway"
 
-    forecast_rain = _sum_values([
+    observed_values = [
+        _safe_num(rain, i) for i in observed_indices
+    ]
+
+    # Do not calculate a 30-day total from incomplete observations.
+    observed_rain = (
+        None
+        if is_met_fallback
+        or len(observed_values) != 30
+        or any(v is None for v in observed_values)
+        else _sum_values(observed_values)
+    )
+
+    forecast_values = [
         _safe_num(rain, i) for i in forecast_indices
-    ])
+    ]
+
+    # A 7-day total is valid only when all seven daily values exist.
+    forecast_rain = (
+        _sum_values(forecast_values)
+        if len(forecast_values) == 7
+        and all(v is not None for v in forecast_values)
+        else None
+    )
 
     observed_days = [dates[i] for i in observed_indices]
 
@@ -291,7 +475,8 @@ def _build_weather(district: str) -> dict[str, Any]:
 
     anomaly_pct = (
         round(((observed_rain - normal) / normal) * 100, 1)
-        if normal is not None and normal > 0 else None
+        if observed_rain is not None and normal is not None and normal > 0
+        else None
     )
 
     deficit_pct = (
@@ -299,8 +484,10 @@ def _build_weather(district: str) -> dict[str, Any]:
         if anomaly_pct is not None else None
     )
 
-    if deficit_pct is None:
-        drought_level = "Insufficient baseline"
+    if observed_rain is None:
+        drought_level = "Recent rainfall unavailable"
+    elif normal is None or normal <= 0:
+        drought_level = "Insufficient historical baseline"
     elif deficit_pct >= 60:
         drought_level = "High rainfall deficit"
     elif deficit_pct >= 30:
@@ -310,7 +497,9 @@ def _build_weather(district: str) -> dict[str, Any]:
     else:
         drought_level = "No major rainfall deficit signal"
 
-    if forecast_rain >= 100:
+    if forecast_rain is None:
+        flood_level = "Insufficient forecast data"
+    elif forecast_rain >= 100:
         flood_level = "High rainfall watch"
     elif forecast_rain >= 50:
         flood_level = "Elevated rainfall watch"
@@ -341,6 +530,12 @@ def _build_weather(district: str) -> dict[str, Any]:
         },
 
         "recent_30day": {
+            "availability": (
+                "unavailable_from_forecast_provider"
+                if is_met_fallback
+                else "available" if observed_rain is not None
+                else "incomplete_observations"
+            ),
             "rainfall_mm": observed_rain,
             "period_start": (
                 observed_days[0] if observed_days else None
@@ -368,6 +563,11 @@ def _build_weather(district: str) -> dict[str, Any]:
         "drought_screening": {
             "level": drought_level,
             "explanation": (
+                "Recent observed rainfall is unavailable from the "
+                "active forecast provider. A rainfall anomaly cannot "
+                "be calculated until historical observations are available."
+                if observed_rain is None
+                else
                 "Compares recent 30-day rainfall with a same-season "
                 "31-day average from completed historical years. "
                 "Rainfall deficit alone does not confirm drought."
@@ -375,6 +575,7 @@ def _build_weather(district: str) -> dict[str, Any]:
         },
 
         "next_7day": {
+            "rainfall_data_available": forecast_rain is not None,
             "rainfall_total_mm": forecast_rain,
             "daily": forecast_days,
         },
@@ -391,7 +592,7 @@ def _build_weather(district: str) -> dict[str, Any]:
 
         "data_sources": [
             {
-                "name": "Open-Meteo Forecast API",
+                "name": f"{forecast.get('_provider', 'Open-Meteo')} Forecast API",
                 "type": "weather model forecast/current conditions",
             },
             {
@@ -409,6 +610,8 @@ def _build_weather(district: str) -> dict[str, Any]:
             "for the entire district. Historical reanalysis may be "
             "updated with a short delay."
         ),
+
+        "weather_provider": forecast.get("_provider", "Open-Meteo"),
 
         "cache_status": {
             "forecast": forecast_status,

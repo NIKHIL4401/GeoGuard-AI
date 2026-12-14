@@ -28,9 +28,9 @@ import "./WeatherIntelligence.css";
 const API = API_BASE_URL;
 
 const fmt = (value, decimals = 1) =>
-  Number.isFinite(Number(value))
-    ? Number(value).toFixed(decimals)
-    : "—";
+  value == null || value === "" || !Number.isFinite(Number(value))
+    ? "—"
+    : Number(value).toFixed(decimals);
 
 const shortDate = (value) =>
   value
@@ -64,7 +64,9 @@ function riskFromEvidence(weather, drought) {
     Number.isFinite(normalRain) &&
     normalRain >= 10;
 
-  const validNDVI = Number.isFinite(ndviAnomaly);
+  const validNDVI =
+    drought?.anomaly_percentage != null &&
+    Number.isFinite(ndviAnomaly);
 
   if (!validRainfall && !validNDVI) return null;
 
@@ -156,7 +158,9 @@ export default function WeatherIntelligence({
       .map((item) => ({
         date: item.date,
         label: shortDate(item.date),
-        observed: Number(item.rainfall_mm || 0),
+        observed: item.rainfall_mm == null
+          ? null
+          : Number(item.rainfall_mm),
         forecast: null
       }));
 
@@ -166,7 +170,9 @@ export default function WeatherIntelligence({
         date: item.date,
         label: shortDate(item.date),
         observed: null,
-        forecast: Number(item.precipitation_mm || 0)
+        forecast: item.precipitation_mm == null
+          ? null
+          : Number(item.precipitation_mm)
       }));
 
     return [...observed, ...forecast];
@@ -189,13 +195,19 @@ export default function WeatherIntelligence({
     data?.flood_screening?.level || ""
   );
 
-  const floodRiskClass = rainfallLevel.includes("High")
-    ? "bad"
-    : rainfallLevel.includes("Elevated")
-      ? "warn"
-      : "good";
+  const floodRiskClass =
+    rainfallLevel.includes("High")
+      ? "bad"
+      : rainfallLevel.includes("Elevated") ||
+        rainfallLevel.includes("Insufficient") ||
+        rainfallLevel.includes("Unavailable")
+        ? "warn"
+        : "good";
 
-  const ndviAnomaly = Number(drought?.anomaly_percentage);
+  const ndviAnomaly =
+    drought?.anomaly_percentage == null
+      ? NaN
+      : Number(drought.anomaly_percentage);
 
 
   return (
@@ -672,7 +684,11 @@ export default function WeatherIntelligence({
 
             <span>DATA SOURCES</span>
 
-            <b>Open-Meteo Forecast API</b>
+            <b>
+              {data.weather_provider
+                ? `${data.weather_provider} Forecast API`
+                : "Weather provider unavailable"}
+            </b>
             {" · "}
             <b>ERA5 / ERA5-Land historical reanalysis</b>
 
