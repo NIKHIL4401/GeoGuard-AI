@@ -34,7 +34,7 @@ DISTRICTS = {
 }
 
 _cache: dict[str, tuple[float, dict[str, Any]]] = {}
-CACHE_SECONDS = 3600
+CACHE_SECONDS = 21600
 
 
 def _get_json(url: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -195,16 +195,56 @@ def _build_weather(district: str) -> dict[str, Any]:
 
 @router.get("/{district}")
 def get_district_weather(district: str):
+
     key = district.strip().replace(" ", "_")
-    match = next((name for name in DISTRICTS if name.lower() == key.lower()), None)
+
+    match = next(
+        (name for name in DISTRICTS if name.lower() == key.lower()),
+        None
+    )
+
     if not match:
-        raise HTTPException(status_code=404, detail=f"Weather coordinates unavailable for district: {district}")
+        raise HTTPException(
+            status_code=404,
+            detail=f"Weather coordinates unavailable for district: {district}"
+        )
+
     cached = _cache.get(match)
+
+    # Return fresh cached data
     if cached and time.time() - cached[0] < CACHE_SECONDS:
         return cached[1]
+
     try:
         result = _build_weather(match)
+
+        result["cache_status"] = "fresh"
+
         _cache[match] = (time.time(), result)
+
         return result
+
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Weather provider request failed: {type(exc).__name__}: {exc}")
+
+        # If provider fails, return the last successful response
+        if cached:
+
+            stale_result = dict(cached[1])
+
+            stale_result["cache_status"] = "stale_fallback"
+
+            stale_result["weather_warning"] = (
+                "Live weather provider is temporarily unavailable. "
+                "Showing the last successfully retrieved weather data."
+            )
+
+            return stale_result
+
+        # No cached data available
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                f"Weather provider unavailable: "
+                f"{type(exc).__name__}: {exc}"
+            )
+        )
